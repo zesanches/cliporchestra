@@ -1,0 +1,24 @@
+{
+  "name": "cliporchestra",
+  "version": "0.1.0",
+  "description": "Multi-agent content orchestration system for clip/shorts channels",
+  "private": true,
+  "workspaces": ["backend", "frontend"],
+  "scripts": {
+    "dev":           "concurrently -n backend,frontend -c cyan,magenta \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "frontend":      "npm run dev -w frontend",
+    "backend":       "npm run dev -w backend",
+    "build":         "npm run build -w backend && npm run build -w frontend",
+    "setup":         "bash scripts/setup.sh",
+    "scout:finance": "bash scripts/run-agent.sh scout finance",
+    "scout:podcast": "bash scripts/run-agent.sh scout podcast",
+    "validate":      "bash scripts/run-agent.sh validate",
+    "orchestrate":   "bash scripts/orchestrate.sh",
+    "test":          "npm run test -w cliporchestra-backend && npm run test -w cliporchestra-frontend",
+    "test:watch":    "concurrently -n backend,frontend -c cyan,magenta \"npm run test:watch -w cliporchestra-backend\" \"npm run test:watch -w cliporchestra-frontend\"",
+    "test:coverage": "npm run test:coverage -w cliporchestra-backend && npm run test:coverage -w cliporchestra-frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}

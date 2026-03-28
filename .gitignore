@@ -1,0 +1,6 @@
+.env
+data/
+node_modules/
+dist/
+*.db
+config/google-service-account.json
